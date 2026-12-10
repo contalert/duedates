@@ -22,5 +22,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      - run: npm run coverage
       - run: npm run build
+      # The examples are TypeScript run directly by Node.js (type stripping, Node.js 23.6+).
+      - if: matrix.node == 24
+        run: npm run examples
+      - name: Check the npm package contents
+        if: matrix.node == 24
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e "
+            const files = require('./pack.json')[0].files.map((f) => f.path);
+            const unexpected = files.filter((f) => !/^(dist\/.+\.(js|d\.ts)|package\.json|README\.md|LICENSE|CHANGELOG\.md)$/.test(f));
+            if (unexpected.length) { console.error('Unexpected files in the package:', unexpected); process.exit(1); }
+            if (!files.includes('dist/index.js') || !files.includes('dist/index.d.ts')) { console.error('Missing dist/index'); process.exit(1); }
+            console.log(files.length + ' files OK');
+          "

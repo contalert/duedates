@@ -1,0 +1,30 @@
+name: Bug report
+description: A deadline, business day or reminder that came out wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest code that shows the problem (rule, calendar, dates).
+      render: ts
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: What you got
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What you expected, and why
+      description: For example the convention, law or contract that sets the date.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: duedates version and runtime
+      placeholder: 0.2.0, Node.js 22

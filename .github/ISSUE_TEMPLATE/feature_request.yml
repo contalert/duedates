@@ -1,0 +1,16 @@
+name: Feature request
+description: A rule, convention or helper you need
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What deadline or schedule are you trying to compute?
+      description: Describe the real-world case, e.g. "payroll is due on the 5th business day, but in December…".
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: How would you like to write it?
+      render: ts
