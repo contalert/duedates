@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `toICalendar(events, options?)` exports deadlines as an iCalendar (`.ics`) file with all-day events and
+  optional reminders, ready to import into Google Calendar, Apple Calendar or Outlook.
+- Examples in [`examples/`](examples), including public holidays from the free Nager.Date API.
+- Property-based tests (fast-check) and a coverage threshold in CI. No changes to existing behavior.
+
 ## 0.2.0 — 2026-11-05
 
 - Business hours for SLAs: `workingHours` calendar option (with breaks and per-weekday hours), and the

@@ -28,7 +28,8 @@ const DATE_TIME = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/;
 
 const pad2 = (value: number) => String(value).padStart(2, '0');
 
-function parseTime(time: TimeString, allowEndOfDay: boolean): number {
+/** Minute of the day of a `HH:mm` time. Throws `RangeError` on invalid input. */
+export function parseTime(time: TimeString, allowEndOfDay: boolean): number {
   const match = typeof time === 'string' ? TIME.exec(time) : null;
   if (match) {
     const minutes = Number(match[2]);

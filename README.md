@@ -152,6 +152,26 @@ support.isWithinBusinessHours(now('America/New_York'));
 - Time outside working hours doesn't count: a ticket opened at 20:00 starts its clock at the next opening. A deadline that fills a day exactly ends at closing time (17:00), not at the next opening.
 - `now(timeZone?)` gives the current wall-clock moment, e.g. `now('Europe/London')`.
 
+### Calendar files (`.ics`)
+
+`toICalendar(events, options?)` turns deadlines into an [iCalendar](https://www.rfc-editor.org/rfc/rfc5545) file with one all-day event each — import it into Google Calendar, Apple Calendar or Outlook, or serve it as a calendar subscription.
+
+```ts
+import { createCalendar, occurrences, toICalendar } from '@contalert/duedates';
+
+const calendar = createCalendar({ holidays: ['2027-01-01'] });
+const ics = toICalendar(
+  occurrences({ type: 'dayOfMonth', day: 20, adjust: 'following' }, { from: '2027-01-01', count: 12, calendar })
+    .map(({ due }) => ({ date: due, title: 'Invoices due' })),
+  { name: 'Billing', reminders: [3, 1], reminderTime: '09:00' },
+);
+```
+
+- Each event takes `date`, `title` and optionally `description`, `url`, `uid` and its own `reminders`.
+- `reminders` are calendar days before the deadline (`0` is the day itself), going off at `reminderTime` in the reader's local time.
+- Pass a stable `uid` (e.g. your record's id) so re-importing the file updates events instead of duplicating them. Without one, the id is derived from the date and title.
+- Options: `name`, `reminders`, `reminderTime` (default `'09:00'`), `productId`, and `timestamp` for reproducible output.
+
 ### Date helpers
 
 `addDays(date, n)`, `weekdayOf(date)`, `daysInMonth(year, month)`, `isLeapYear(year)`, `isValidDate(value)` and `today(timeZone?)` — for example `today('America/New_York')`.
@@ -176,13 +196,19 @@ const calendar = createCalendar({
 });
 ```
 
+Or fetch them from the free [Nager.Date](https://date.nager.at) API, which covers 100+ countries — see [`examples/holidays-from-nager-date.ts`](examples/holidays-from-nager-date.ts). Cache the result rather than calling an API every time you compute a deadline.
+
+## Examples
+
+Runnable examples live in [`examples/`](examples): monthly invoices with reminders, a quarterly `.ics` calendar, a support SLA with a lunch break, and holidays from Nager.Date.
+
 ## Releases
 
 Every release is built from this repository by GitHub Actions and published through npm trusted publishing, with [provenance](https://docs.npmjs.com/generating-provenance-statements) — so you can verify that the package on npm came from this source code. A maintainer approves each release with two-factor authentication before it goes live.
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `npm test` and `npm run typecheck` before opening a pull request. Please report security issues privately — see [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately — see [SECURITY.md](SECURITY.md).
 
 ## License
 

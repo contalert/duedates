@@ -20,3 +20,6 @@ export type {
 
 export { reminderDates } from './reminders.js';
 export type { ReminderOptions } from './reminders.js';
+
+export { toICalendar } from './ics.js';
+export type { DeadlineEvent, ICalendarOptions } from './ics.js';
