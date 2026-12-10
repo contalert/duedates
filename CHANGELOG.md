@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-10
 
 - `toICalendar(events, options?)` exports deadlines as an iCalendar (`.ics`) file with all-day events and
   optional reminders, ready to import into Google Calendar, Apple Calendar or Outlook.
