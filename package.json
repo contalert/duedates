@@ -47,9 +47,13 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "examples": "npm run build && node examples/invoice-due-dates.ts && node examples/support-sla.ts && node examples/quarterly-calendar-file.ts",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.0",
+    "fast-check": "^4.11.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0"
   }
