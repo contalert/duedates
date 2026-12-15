@@ -45,4 +45,4 @@ npm run build          # writes website/dist
 
 ## Releases
 
-Maintainers release from GitHub Actions through npm trusted publishing, with provenance, and approve each release with two-factor authentication.
+Maintainers release from GitHub Actions through npm trusted publishing, with provenance, and approve each release with two-factor authentication. Once a release is live on npm, they run the Docs workflow to update the [documentation site](https://contalert.github.io/duedates/).

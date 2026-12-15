@@ -14,6 +14,8 @@
 ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![license MIT](https://img.shields.io/badge/license-MIT-blue)
 
+**[Documentation](https://contalert.github.io/duedates/)** · [Examples](https://github.com/contalert/duedates/tree/main/examples) · [Changelog](https://github.com/contalert/duedates/blob/main/CHANGELOG.md)
+
 ## Why
 
 - **Time-zone safe.** Dates are plain `YYYY-MM-DD` strings and all math is integer day arithmetic. No `Date` object can shift your deadline by a day because of a time zone or daylight saving time.
