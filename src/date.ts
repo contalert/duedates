@@ -9,11 +9,20 @@ const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 const pad2 = (value: number) => String(value).padStart(2, '0');
 
+/**
+ * `true` when a year has a February 29th.
+ *
+ * @category Dates
+ */
 export function isLeapYear(year: number): boolean {
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
-/** Number of days in a month (`month` is 1–12). */
+/**
+ * Number of days in a month (`month` is 1–12).
+ *
+ * @category Dates
+ */
 export function daysInMonth(year: number, month: number): number {
   if (month === 2) return isLeapYear(year) ? 29 : 28;
   return month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31;
@@ -33,7 +42,11 @@ export function parseDate(date: DateString): { year: number; month: number; day:
   throw new RangeError(`Invalid date ${JSON.stringify(date)}: expected a real date in YYYY-MM-DD format`);
 }
 
-/** `true` when `value` is a real calendar date in `YYYY-MM-DD` format. */
+/**
+ * `true` when `value` is a real calendar date in `YYYY-MM-DD` format.
+ *
+ * @category Dates
+ */
 export function isValidDate(value: unknown): value is DateString {
   try {
     parseDate(value as DateString);
@@ -62,13 +75,21 @@ function fromDayNumber(dayNumber: number): DateString {
   return makeDate(time.getUTCFullYear(), time.getUTCMonth() + 1, time.getUTCDate());
 }
 
-/** Adds (or, with a negative `days`, subtracts) calendar days. */
+/**
+ * Adds (or, with a negative `days`, subtracts) calendar days.
+ *
+ * @category Dates
+ */
 export function addDays(date: DateString, days: number): DateString {
   if (!Number.isInteger(days)) throw new RangeError(`Invalid number of days ${days}: expected an integer`);
   return fromDayNumber(toDayNumber(date) + days);
 }
 
-/** ISO weekday of a date: 1 = Monday … 7 = Sunday. */
+/**
+ * ISO weekday of a date: 1 = Monday … 7 = Sunday.
+ *
+ * @category Dates
+ */
 export function weekdayOf(date: DateString): Weekday {
   // 1970-01-01 was a Thursday (ISO weekday 4).
   return ((((toDayNumber(date) + 3) % 7) + 7) % 7) + 1 as Weekday;
@@ -77,6 +98,8 @@ export function weekdayOf(date: DateString): Weekday {
 /**
  * Today's date in a time zone, e.g. `today('America/New_York')`.
  * Defaults to the time zone of the running environment.
+ *
+ * @category Dates
  */
 export function today(timeZone?: string, now: Date = new Date()): DateString {
   const parts = new Intl.DateTimeFormat('en-US', {

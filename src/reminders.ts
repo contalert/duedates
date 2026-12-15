@@ -11,6 +11,13 @@ export interface ReminderOptions {
 /**
  * The dates on which to remind someone of a deadline, sorted and without duplicates.
  * Each offset is how many days before `due` a reminder goes out; `0` is the due date itself.
+ *
+ * @example
+ * ```ts
+ * reminderDates('2026-12-21', [3, 1]); // ['2026-12-16', '2026-12-18']
+ * ```
+ *
+ * @category Reminders
  */
 export function reminderDates(
   due: DateString,

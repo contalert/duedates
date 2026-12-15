@@ -4,7 +4,7 @@
   "description": "Builds the API documentation site. Kept apart because TypeDoc needs an older TypeScript than the library.",
   "type": "module",
   "scripts": {
-    "build": "typedoc"
+    "build": "node prepare.mjs && typedoc"
   },
   "devDependencies": {
     "typedoc": "^0.28.20",

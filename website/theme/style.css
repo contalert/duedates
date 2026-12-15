@@ -1,0 +1,144 @@
+/* The site's look, on top of TypeDoc's default theme (which lives in a CSS layer, so these rules win). */
+
+:root {
+  --light-color-background: #ffffff;
+  --light-color-background-secondary: #f6f8f8;
+  --light-color-background-active: #e6f3f1;
+  --light-color-accent: #e3e8e8;
+  --light-color-text: #24302f;
+  --light-color-contrast-text: #0b5c55;
+  --light-color-text-aside: #5b6866;
+  --light-color-link: #0f766e;
+  --light-color-focus-outline: #0f766e;
+
+  --dark-color-background: #111716;
+  --dark-color-background-secondary: #19211f;
+  --dark-color-background-active: #16332f;
+  --dark-color-accent: #2a3532;
+  --dark-color-text: #dfe7e5;
+  --dark-color-contrast-text: #7be0d3;
+  --dark-color-text-aside: #9daba8;
+  --dark-color-link: #4fd1c1;
+  --dark-color-focus-outline: #4fd1c1;
+
+  --dim-toolbar-contents-height: 3.5rem;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.65;
+}
+
+/* Toolbar */
+.container { max-width: 1320px; }
+.tsd-page-toolbar { background: var(--color-background); }
+.tsd-toolbar-contents > .title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; text-decoration: none; }
+.tsd-toolbar-contents > .title::before {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  background: url('favicon.svg') center / contain no-repeat;
+}
+#tsd-toolbar-links a { font-size: 0.925rem; color: var(--color-text-aside); text-decoration: none; }
+#tsd-toolbar-links a:hover { color: var(--color-link); }
+
+/* Text */
+.col-content { font-size: 1rem; }
+.tsd-typography h1, .tsd-page-title h1 { font-size: 2.25rem; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+.tsd-typography h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin: 3rem 0 1rem; padding-bottom: 0; border-bottom: 0; }
+.tsd-typography h3 { font-size: 1.15rem; margin: 2.25rem 0 0.75rem; }
+.tsd-typography ul { list-style: disc; }
+.tsd-typography li { margin: 0.35rem 0; }
+.tsd-page-title:empty { display: none; }
+.col-content > .tsd-panel { padding: 0; }
+
+code { border-radius: 5px; font-size: 0.875em; }
+:not(pre) > code { background: var(--color-background-secondary); padding: 0.15em 0.4em; }
+pre, .tsd-signature {
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-accent);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  line-height: 1.6;
+}
+.tsd-signatures { border: 0; }
+
+.tsd-typography table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.925rem; }
+.tsd-typography th, .tsd-typography td { border: 0; border-bottom: 1px solid var(--color-accent); padding: 0.6rem 1rem 0.6rem 0; text-align: left; vertical-align: top; }
+.tsd-typography td:last-child { min-width: 15rem; }
+.tsd-typography tr, .tsd-typography th { background: transparent !important; color: inherit; }
+
+/* Menus */
+.tsd-navigation, .tsd-page-navigation { font-size: 0.925rem; }
+.tsd-navigation a, .tsd-page-navigation a { padding: 0.3rem 0.65rem; border-radius: 6px; line-height: 1.4; }
+.tsd-navigation a:hover, .tsd-page-navigation a:hover { text-decoration: none; color: var(--color-link); }
+.tsd-navigation a.current, .tsd-page-navigation a.current { font-weight: 600; }
+.site-menu .tsd-kind-icon { display: none; }
+.site-menu nav + nav { margin-top: 1.5rem; }
+.site-menu .tsd-navigation > a[href$='modules.html'] { display: none; }
+.site-menu ul, .tsd-small-nested-navigation > li > details { margin-left: 0; }
+
+#tsd-sidebar-links::before { content: 'Guide'; }
+#tsd-sidebar-links::before, .site-menu summary > span {
+  display: block;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-aside);
+}
+#tsd-sidebar-links a, #tsd-sidebar-links a:last-of-type { margin: 0; line-height: 1.4; }
+.site-menu li + li > details { margin-top: 1rem; }
+.site-menu summary { flex-direction: row-reverse; justify-content: space-between; }
+.site-menu summary > svg { flex: none; margin-right: 0.25rem; opacity: 0.45; transform: scale(0.75); }
+.site-menu details:not([open]) > summary > svg { transform: scale(0.75) rotate(-90deg) !important; }
+
+.page-menu { font-size: 0.875rem; }
+.page-menu h3 { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-aside); }
+.page-menu .tsd-accordion-summary > svg { display: none; }
+.page-menu .tsd-page-navigation a { color: var(--color-text-aside); padding: 0.2rem 0; }
+.page-menu .tsd-page-navigation a.current { background: none; color: var(--color-link); }
+.page-menu .tsd-page-navigation ul { padding-left: 0; }
+.page-menu .tsd-page-navigation ul ul { padding-left: 0.9rem; }
+/* On the home page, the first entry only repeats the title. */
+.page-menu .tsd-accordion-details > a[href='#duedates'] { display: none; }
+
+/* The theme switch goes below the page's table of contents. */
+.page-menu { display: flex; flex-direction: column; }
+.page-menu .settings { order: 2; margin: 1.5rem 0 0; }
+
+footer { max-height: none; border-color: var(--color-accent); text-align: center; font-size: 0.875rem; color: var(--color-text-aside); }
+
+@media (min-width: 1200px) {
+  .container-main { grid-template-columns: 14rem minmax(0, 1fr) 13rem; column-gap: 3rem; }
+  .col-content { padding: 0; }
+  .page-menu { padding-left: 0; }
+}
+@media (min-width: 770px) and (max-width: 1199px) {
+  .container-main { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 2rem; }
+  /* One sidebar: the site menu is enough. */
+  .page-menu { display: none; }
+}
+@media (max-width: 769px) {
+  .container { padding: 0 1.25rem; }
+  .container-main { padding-top: 1.5rem; }
+  .has-menu .page-menu { display: none; }
+}
+
+/* Headings line up with the text; the permalink icon still shows on hover. */
+.tsd-typography .tsd-anchor-link { margin-left: 0; padding-left: 0; }
+pre code, pre code * { background: none !important; }
+pre code { font-size: 0.85rem; padding: 0; }
+
+/* Repeats of what the menus show. */
+.tsd-breadcrumb, .tsd-index-panel, .page-menu .tsd-kind-icon { display: none; }
+.page-menu .tsd-page-navigation-section > div { margin-left: 0; }
+.page-menu .tsd-page-navigation-section > summary { padding: 0.2rem 0; }
+
+.version { font-size: 0.75rem; font-weight: 500; color: var(--color-text-aside); border: 1px solid var(--color-accent); border-radius: 99px; padding: 0.1rem 0.5rem; }
+.settings summary { display: none !important; }
+.tsd-theme-toggle { display: flex; align-items: center; gap: 0.6rem; color: var(--color-text-aside); }
+.tsd-theme-toggle > .settings-label { margin: 0; font-size: 0.875rem; font-weight: 400; text-transform: none; }
+.tsd-theme-toggle > select { font: inherit; padding: 0.2rem 0.4rem; border: 1px solid var(--color-accent); border-radius: 6px; background: var(--color-background); color: var(--color-text); }
+.page-menu, .site-menu { scrollbar-width: thin; }

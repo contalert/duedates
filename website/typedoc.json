@@ -5,15 +5,57 @@
     "../src/index.ts"
   ],
   "tsconfig": "../tsconfig.build.json",
-  "readme": "../README.md",
+  "readme": "home.md",
   "out": "dist",
   "includeVersion": true,
   "githubPages": true,
   "gitRevision": "main",
   "treatWarningsAsErrors": true,
+  "headings": {
+    "readme": false,
+    "document": false
+  },
+  "categorizeByGroup": false,
+  "defaultCategory": "Types",
+  "categoryOrder": [
+    "Deadlines",
+    "Calendar",
+    "Reminders",
+    "Calendar files",
+    "Dates",
+    "Types"
+  ],
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": false
+  },
+  "sort": [
+    "kind",
+    "source-order"
+  ],
+  "visibilityFilters": {},
+  "hostedBaseUrl": "https://contalert.github.io/duedates/",
+  "customCss": "theme/style.css",
+  "customJs": "theme/menu.js",
+  "favicon": "theme/favicon.svg",
+  "customFooterHtml": "duedates is free and open source (MIT), by <a href=\"https://github.com/contalert\">ContAlert</a>",
+  "hideGenerator": true,
   "navigationLinks": {
     "Changelog": "https://github.com/contalert/duedates/blob/main/CHANGELOG.md",
-    "GitHub": "https://github.com/contalert/duedates",
-    "npm": "https://www.npmjs.com/package/@contalert/duedates"
-  }
+    "npm": "https://www.npmjs.com/package/@contalert/duedates",
+    "GitHub": "https://github.com/contalert/duedates"
+  },
+  "sidebarLinks": {
+    "Quick start": "https://contalert.github.io/duedates/#quick-start",
+    "Rules": "https://contalert.github.io/duedates/#rules",
+    "Business hours": "https://contalert.github.io/duedates/#business-hours-slas",
+    "Calendar files": "https://contalert.github.io/duedates/#calendar-files-ics",
+    "Holidays": "https://contalert.github.io/duedates/#holidays-for-your-country",
+    "Examples": "https://contalert.github.io/duedates/#examples"
+  },
+  "kindSortOrder": [
+    "Function",
+    "Interface",
+    "TypeAlias"
+  ]
 }

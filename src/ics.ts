@@ -49,6 +49,18 @@ function utf8Length(text: string): number {
  * An iCalendar (`.ics`, RFC 5545) file with one all-day event per deadline, ready to import
  * into Google Calendar, Apple Calendar or Outlook, or to serve as a calendar subscription.
  * Lines end with CRLF, as the standard requires.
+ *
+ * @example
+ * ```ts
+ * const deadlines = occurrences({ type: 'dayOfMonth', day: 20 }, { from: '2027-01-01', count: 12 });
+ *
+ * const file = toICalendar(
+ *   deadlines.map(({ due }) => ({ date: due, title: 'Invoices due' })),
+ *   { name: 'Billing', reminders: [3, 1] },
+ * );
+ * ```
+ *
+ * @category Calendar files
  */
 export function toICalendar(events: Iterable<DeadlineEvent>, options: ICalendarOptions = {}): string {
   const reminderMinute = parseTime(options.reminderTime ?? '09:00', false);

@@ -36,6 +36,11 @@ export interface CalendarOptions {
   workingHours?: WorkingHours;
 }
 
+/**
+ * Knows which days and hours are worked. Create one with {@link createCalendar}.
+ *
+ * @category Calendar
+ */
 export interface Calendar {
   isWeekend(date: DateString): boolean;
   isHoliday(date: DateString): boolean;
@@ -64,6 +69,23 @@ export interface Calendar {
 /** A calendar with no business day within this many days is treated as broken. */
 const MAX_SEARCH_DAYS = 3660;
 
+/**
+ * A calendar with your weekend, holidays and working hours.
+ * Without options: Saturday and Sunday off, no holidays, 09:00–17:00.
+ *
+ * @example
+ * ```ts
+ * const calendar = createCalendar({
+ *   holidays: ['2026-12-25', '2027-01-01'],
+ *   workingHours: [['09:00', '12:00'], ['13:00', '18:00']],
+ * });
+ *
+ * calendar.addBusinessDays('2026-12-24', 1); // '2026-12-28'
+ * calendar.addBusinessHours('2026-12-24T17:00', 2); // '2026-12-28T10:00'
+ * ```
+ *
+ * @category Calendar
+ */
 export function createCalendar(options: CalendarOptions = {}): Calendar {
   const weekend = new Set<number>(options.weekend ?? [6, 7]);
   for (const day of weekend) {

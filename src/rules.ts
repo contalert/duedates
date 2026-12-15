@@ -68,7 +68,20 @@ export interface OccurrenceOptions {
 const MAX_MONTHS = 1200;
 const MAX_WEEKS = 5220;
 
-/** Due dates of a rule from `from` on, until `to` or `count` is reached (at least one of them is required). */
+/**
+ * Due dates of a rule from `from` on, until `to` or `count` is reached (at least one of them is required).
+ *
+ * @example
+ * ```ts
+ * occurrences({ type: 'dayOfMonth', day: 20, adjust: 'following' }, { from: '2026-12-01', count: 2 });
+ * // [
+ * //   { nominal: '2026-12-20', due: '2026-12-21' }, ← Sunday moved to Monday
+ * //   { nominal: '2027-01-20', due: '2027-01-20' },
+ * // ]
+ * ```
+ *
+ * @category Deadlines
+ */
 export function occurrences(rule: Rule, options: OccurrenceOptions): Occurrence[] {
   const { from, to, count } = options;
   parseDate(from);
@@ -95,7 +108,17 @@ export function occurrences(rule: Rule, options: OccurrenceOptions): Occurrence[
   return result;
 }
 
-/** The first occurrence due on or after `from`, or `undefined` if there is none within 100 years. */
+/**
+ * The first occurrence due on or after `from`, or `undefined` if there is none within 100 years.
+ *
+ * @example
+ * ```ts
+ * nextDue({ type: 'businessDayOfMonth', n: 5 }, { from: '2027-02-01' });
+ * // { nominal: '2027-02-05', due: '2027-02-05' }
+ * ```
+ *
+ * @category Deadlines
+ */
 export function nextDue(rule: Rule, options: { from: DateString; calendar?: Calendar }): Occurrence | undefined {
   return occurrences(rule, { ...options, count: 1 })[0];
 }

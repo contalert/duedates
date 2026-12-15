@@ -91,6 +91,8 @@ export function compileWorkingHours(hours: WorkingHours = [['09:00', '17:00']]):
 /**
  * The current wall-clock moment in a time zone, e.g. `now('America/New_York')` → `'2026-11-05T09:30'`.
  * Defaults to the time zone of the running environment.
+ *
+ * @category Dates
  */
 export function now(timeZone?: string, at: Date = new Date()): DateTimeString {
   const parts = new Intl.DateTimeFormat('en-US', {
