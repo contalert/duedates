@@ -1,6 +1,6 @@
 {
   "name": "@contalert/duedates",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Recurring deadlines with business days, holidays and reminders. Zero dependencies, time-zone safe.",
   "keywords": [
     "deadline",

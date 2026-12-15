@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-15
 
 - All rules accept `interval` and `anchor` for "every N weeks" and "every N months", e.g. biweekly payroll.
   Rules without `interval` behave as before.
