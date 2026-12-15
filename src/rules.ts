@@ -1,9 +1,13 @@
 import { ADJUSTMENTS, createCalendar, type Adjustment, type Calendar } from './calendar.js';
-import { addDays, daysInMonth, makeDate, parseDate, weekdayOf, type DateString, type Weekday } from './date.js';
+import { addDays, daysInMonth, makeDate, parseDate, toDayNumber, weekdayOf, type DateString, type Weekday } from './date.js';
 
 interface MonthlyRuleBase {
   /** Only these months (1–12). Use `[3, 6, 9, 12]` for quarterly or `[4]` for yearly deadlines. */
   months?: readonly number[];
+  /** Every `interval` months, counted from the month of `anchor`. Can't be combined with `months`. Defaults to 1. */
+  interval?: number;
+  /** Any date in a month where the rule applies. Required when `interval` is greater than 1. */
+  anchor?: DateString;
 }
 
 /** A fixed day of the month, e.g. "every 20th". Days past the end of a month use its last day. */
@@ -29,10 +33,14 @@ export interface BusinessDayOfMonthRule extends MonthlyRuleBase {
   n: number;
 }
 
-/** Every week on the same weekday. */
+/** The same weekday every week, or every `interval` weeks, e.g. "every other Friday" (`interval: 2`). */
 export interface WeeklyRule {
   type: 'weekly';
   weekday: Weekday;
+  /** Every `interval` weeks, counted from the week of `anchor`. Defaults to 1. */
+  interval?: number;
+  /** Any date in a week (Monday to Sunday) where the rule applies. Required when `interval` is greater than 1. */
+  anchor?: DateString;
   adjust?: Adjustment;
 }
 
@@ -94,6 +102,10 @@ export function nextDue(rule: Rule, options: { from: DateString; calendar?: Cale
 
 function* monthlyNominals(rule: Exclude<Rule, WeeklyRule>, from: DateString, calendar: Calendar) {
   const months = rule.months ? new Set(rule.months) : undefined;
+  const interval = rule.interval ?? 1;
+  const anchor = rule.anchor === undefined ? undefined : parseDate(rule.anchor);
+  const inPhase = (y: number, m: number) =>
+    anchor === undefined || ((y - anchor.year) * 12 + m - anchor.month) % interval === 0;
   // Start a month early: a date late last month may be adjusted forward into range.
   let { year, month } = parseDate(from);
   month -= 1;
@@ -102,7 +114,7 @@ function* monthlyNominals(rule: Exclude<Rule, WeeklyRule>, from: DateString, cal
     year -= 1;
   }
   for (let i = 0; i < MAX_MONTHS; i++) {
-    if (!months || months.has(month)) {
+    if ((!months || months.has(month)) && inPhase(year, month)) {
       const nominal = nominalInMonth(rule, year, month, calendar);
       if (nominal) yield nominal;
     }
@@ -118,10 +130,18 @@ function* weeklyNominals(rule: WeeklyRule, from: DateString) {
   // Start a week early: a date late last week may be adjusted forward into range.
   const daysSinceWeekday = (weekdayOf(from) - rule.weekday + 7) % 7;
   let nominal = addDays(from, -daysSinceWeekday - 7);
+  const interval = rule.interval ?? 1;
+  const anchorWeek = rule.anchor === undefined ? undefined : weekNumber(rule.anchor);
   for (let i = 0; i < MAX_WEEKS; i++) {
-    yield nominal;
+    if (anchorWeek === undefined || (weekNumber(nominal) - anchorWeek) % interval === 0) yield nominal;
     nominal = addDays(nominal, 7);
   }
+}
+
+/** Consecutive number of the Monday-to-Sunday week a date belongs to. */
+function weekNumber(date: DateString): number {
+  // 1970-01-01 was a Thursday, so its week started 3 days earlier.
+  return Math.floor((toDayNumber(date) + 3) / 7);
 }
 
 function nominalInMonth(
@@ -172,6 +192,16 @@ function validateRule(rule: Rule): void {
       if (!Number.isInteger(month) || month < 1 || month > 12) fail(`month ${month} is not 1–12`);
     }
   }
+  if ('interval' in rule && rule.interval !== undefined) {
+    if (!Number.isInteger(rule.interval) || rule.interval < 1) fail('`interval` must be a whole number, 1 or more');
+    if (rule.interval > 1 && rule.anchor === undefined) {
+      fail('`interval` needs an `anchor`: any date in a week or month where the rule applies');
+    }
+    if (rule.interval > 1 && 'months' in rule && rule.months !== undefined) {
+      fail('use either `interval` or `months`, not both');
+    }
+  }
+  if ('anchor' in rule && rule.anchor !== undefined) parseDate(rule.anchor);
   if ('adjust' in rule && rule.adjust !== undefined && !ADJUSTMENTS.includes(rule.adjust)) {
     fail(`unknown adjustment ${JSON.stringify(rule.adjust)}`);
   }

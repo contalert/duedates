@@ -66,6 +66,7 @@ Every rule produces a **nominal** date (what the rule says) and a **due** date (
 | `businessDayOfMonth` | `{ type: 'businessDayOfMonth', n: 5 }` | The 5th business day of every month. |
 | | `{ type: 'businessDayOfMonth', n: -1 }` | The last business day of every month. |
 | `weekly` | `{ type: 'weekly', weekday: 1 }` | Every Monday. |
+| | `{ type: 'weekly', weekday: 5, interval: 2, anchor: '2026-12-18' }` | Every other Friday, in step with December 18, 2026. |
 
 Weekdays follow ISO 8601: `1` = Monday … `7` = Sunday.
 
@@ -78,6 +79,20 @@ Monthly rules accept `months` to run only in some months:
 // Yearly: April 15th
 { type: 'dayOfMonth', day: 15, months: [4] }
 ```
+
+### Every N weeks or months
+
+All rules accept `interval` with an `anchor`: any date in a week (Monday to Sunday) or month where the rule applies.
+
+```ts
+// Biweekly payroll: every other Friday, moved back when it's a holiday
+{ type: 'weekly', weekday: 5, interval: 2, anchor: '2026-12-18', adjust: 'preceding' }
+
+// Every 2 months on the 10th: January, March, May…
+{ type: 'dayOfMonth', day: 10, interval: 2, anchor: '2027-01-01' }
+```
+
+The anchor only sets the rhythm, so asking for dates before it works too. Moving a date off a holiday never shifts the ones after it. Use either `interval` or `months`, not both.
 
 ### Adjustments
 
@@ -196,11 +211,20 @@ const calendar = createCalendar({
 });
 ```
 
-Or fetch them from the free [Nager.Date](https://date.nager.at) API, which covers 100+ countries — see [`examples/holidays-from-nager-date.ts`](examples/holidays-from-nager-date.ts). Cache the result rather than calling an API every time you compute a deadline.
+Or fetch them from the free [Nager.Date](https://date.nager.at) API, which covers 100+ countries — copy [`examples/nager-date.ts`](https://github.com/contalert/duedates/blob/main/examples/nager-date.ts) into your project. It caches each year, keeps working from the cache when the API is down, and throws if a deadline reaches a year you didn't load:
+
+```ts
+import { loadHolidays } from './nager-date.ts';
+
+const holidays = await loadHolidays({ country: 'US', years: [2026, 2027, 2028], cache: new Map() });
+const calendar = createCalendar({ holidays });
+```
+
+A `Map` lasts as long as the process; [`holidays-from-nager-date.ts`](https://github.com/contalert/duedates/blob/main/examples/holidays-from-nager-date.ts) shows a cache saved to files.
 
 ## Examples
 
-Runnable examples live in [`examples/`](examples): monthly invoices with reminders, a quarterly `.ics` calendar, a support SLA with a lunch break, and holidays from Nager.Date.
+Runnable examples live in [`examples/`](https://github.com/contalert/duedates/tree/main/examples): monthly invoices with reminders, biweekly payroll, a quarterly `.ics` calendar, a support SLA with a lunch break, and holidays from Nager.Date.
 
 ## Releases
 
@@ -208,8 +232,8 @@ Every release is built from this repository by GitHub Actions and published thro
 
 ## Contributing
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately — see [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome — see [CONTRIBUTING.md](https://github.com/contalert/duedates/blob/main/CONTRIBUTING.md). Please report security issues privately — see [SECURITY.md](https://github.com/contalert/duedates/blob/main/SECURITY.md).
 
 ## License
 
-[MIT](LICENSE) © ContAlert Sistemas Ltda
+[MIT](https://github.com/contalert/duedates/blob/main/LICENSE) © ContAlert Sistemas Ltda

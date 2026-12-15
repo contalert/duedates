@@ -50,7 +50,7 @@ export function makeDate(year: number, month: number, day: number): DateString {
 }
 
 /** Days since 1970-01-01. Plain integer math, so no time zone or DST can shift a date. */
-function toDayNumber(date: DateString): number {
+export function toDayNumber(date: DateString): number {
   const { year, month, day } = parseDate(date);
   const time = new Date(0);
   time.setUTCFullYear(year, month - 1, day);

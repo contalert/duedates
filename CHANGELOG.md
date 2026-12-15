@@ -1,10 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- All rules accept `interval` and `anchor` for "every N weeks" and "every N months", e.g. biweekly payroll.
+  Rules without `interval` behave as before.
+- New copy-and-paste helper, [`examples/nager-date.ts`](https://github.com/contalert/duedates/blob/main/examples/nager-date.ts): public holidays from
+  Nager.Date with a cache. It is not part of the npm package.
+- API documentation site built with TypeDoc, from [`website/`](https://github.com/contalert/duedates/tree/main/website).
+
 ## 0.3.0 — 2026-12-10
 
 - `toICalendar(events, options?)` exports deadlines as an iCalendar (`.ics`) file with all-day events and
   optional reminders, ready to import into Google Calendar, Apple Calendar or Outlook.
-- Examples in [`examples/`](examples), including public holidays from the free Nager.Date API.
+- Examples in [`examples/`](https://github.com/contalert/duedates/tree/main/examples), including public holidays from the free Nager.Date API.
 - Property-based tests (fast-check) and a coverage threshold in CI. No changes to existing behavior.
 
 ## 0.2.0 — 2026-11-05
