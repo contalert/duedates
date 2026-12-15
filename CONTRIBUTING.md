@@ -21,6 +21,14 @@ npm run build
 npm run examples       # builds, then runs the offline examples (Node.js 23.6+)
 ```
 
+The API documentation site has its own folder, because TypeDoc needs an older TypeScript than the library:
+
+```sh
+cd website
+npm install
+npm run build          # writes website/dist
+```
+
 ## Ground rules
 
 - **Zero runtime dependencies.** Development tools are fine; anything that ships to users is not.

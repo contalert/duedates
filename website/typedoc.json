@@ -1,0 +1,19 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "duedates",
+  "entryPoints": [
+    "../src/index.ts"
+  ],
+  "tsconfig": "../tsconfig.build.json",
+  "readme": "../README.md",
+  "out": "dist",
+  "includeVersion": true,
+  "githubPages": true,
+  "gitRevision": "main",
+  "treatWarningsAsErrors": true,
+  "navigationLinks": {
+    "Changelog": "https://github.com/contalert/duedates/blob/main/CHANGELOG.md",
+    "GitHub": "https://github.com/contalert/duedates",
+    "npm": "https://www.npmjs.com/package/@contalert/duedates"
+  }
+}

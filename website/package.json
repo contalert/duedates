@@ -1,0 +1,13 @@
+{
+  "name": "duedates-website",
+  "private": true,
+  "description": "Builds the API documentation site. Kept apart because TypeDoc needs an older TypeScript than the library.",
+  "type": "module",
+  "scripts": {
+    "build": "typedoc"
+  },
+  "devDependencies": {
+    "typedoc": "^0.28.20",
+    "typescript": "~6.0.0"
+  }
+}

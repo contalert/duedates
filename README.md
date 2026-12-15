@@ -108,15 +108,15 @@ All rules except `businessDayOfMonth` (which is always a business day) accept `a
 
 ## API
 
-### `occurrences(rule, { from, to?, count?, calendar? })`
+### occurrences(rule, { from, to?, count?, calendar? })
 
 Returns `{ nominal, due }[]` for every occurrence whose due date is on or after `from`, stopping at `to` (inclusive), after `count` results, or both. At least one of `to` and `count` is required.
 
-### `nextDue(rule, { from, calendar? })`
+### nextDue(rule, { from, calendar? })
 
 The first occurrence due on or after `from`.
 
-### `createCalendar({ weekend?, holidays?, workingHours? })`
+### createCalendar({ weekend?, holidays?, workingHours? })
 
 - `weekend` — weekdays that are never business days. Default `[6, 7]` (Saturday, Sunday).
 - `holidays` — an iterable of `YYYY-MM-DD` strings, or a function `(date) => boolean`.
@@ -131,7 +131,7 @@ The calendar has:
 | `addBusinessDays(date, n)` | Moves `n` business days forward (or back, if negative). |
 | `businessDaysBetween(start, end)` | Business days after `start` up to and including `end`. |
 
-### `reminderDates(due, offsets, { unit?, calendar? })`
+### reminderDates(due, offsets, { unit?, calendar? })
 
 The dates to send reminders on, `offsets` days before `due`, sorted and de-duplicated. `unit` is `'businessDays'` (default) or `'calendarDays'`.
 
@@ -167,7 +167,7 @@ support.isWithinBusinessHours(now('America/New_York'));
 - Time outside working hours doesn't count: a ticket opened at 20:00 starts its clock at the next opening. A deadline that fills a day exactly ends at closing time (17:00), not at the next opening.
 - `now(timeZone?)` gives the current wall-clock moment, e.g. `now('Europe/London')`.
 
-### Calendar files (`.ics`)
+### Calendar files (.ics)
 
 `toICalendar(events, options?)` turns deadlines into an [iCalendar](https://www.rfc-editor.org/rfc/rfc5545) file with one all-day event each — import it into Google Calendar, Apple Calendar or Outlook, or serve it as a calendar subscription.
 
