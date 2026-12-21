@@ -1,6 +1,6 @@
 {
   "name": "@contalert/duedates",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Business days, working days and holidays for recurring deadlines: due dates, payroll, SLAs in business hours and reminders. Zero dependencies, time-zone safe.",
   "keywords": [
     "deadline",

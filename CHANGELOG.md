@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 — 2026-12-21
 
 - `examples/nager-date.ts` uses version 4 of the Nager.Date API, because version 3 reaches its end of life on
   2027-01-31. If you copied the file, copy it again. The new API only gives the official date of a holiday, so there is a
