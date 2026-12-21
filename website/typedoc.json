@@ -2,12 +2,11 @@
   "$schema": "https://typedoc.org/schema.json",
   "name": "duedates",
   "entryPoints": [
-    "../src/index.ts"
+    "index.ts"
   ],
-  "tsconfig": "../tsconfig.build.json",
+  "tsconfig": "tsconfig.json",
   "readme": "home.md",
   "out": "dist",
-  "includeVersion": true,
   "githubPages": true,
   "gitRevision": "main",
   "treatWarningsAsErrors": true,
@@ -23,6 +22,7 @@
     "Reminders",
     "Calendar files",
     "Dates",
+    "Guides",
     "Types"
   ],
   "navigation": {
@@ -51,7 +51,8 @@
     "Business hours": "https://contalert.github.io/duedates/#business-hours-slas",
     "Calendar files": "https://contalert.github.io/duedates/#calendar-files-ics",
     "Holidays": "https://contalert.github.io/duedates/#holidays-for-your-country",
-    "Examples": "https://contalert.github.io/duedates/#examples"
+    "Examples": "https://contalert.github.io/duedates/#examples",
+    "From moment-business-days": "https://contalert.github.io/duedates/documents/Migrating_from_moment-business-days.html"
   },
   "kindSortOrder": [
     "Function",

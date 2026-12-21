@@ -18,7 +18,8 @@ if (menu) {
 const site = 'https://contalert.github.io/duedates/';
 for (const link of document.querySelectorAll('#tsd-sidebar-links a')) {
   if (link.href.startsWith(site)) {
-    link.href = `${document.documentElement.dataset.base}index.html${link.href.slice(site.length)}`;
+    const page = link.href.slice(site.length);
+    link.href = `${document.documentElement.dataset.base}${page.startsWith('#') ? 'index.html' : ''}${page}`;
   }
 }
 

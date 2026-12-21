@@ -1,7 +1,7 @@
-// Public holidays from the free Nager.Date API (https://date.nager.at), used as a duedates calendar.
+// Public holidays from the free Nager.Date API (https://nagerholidays.com), used as a duedates calendar.
 // duedates ships no holiday data on purpose; any source works, and Nager.Date covers 100+ countries.
 //
-//   npm run build && node examples/holidays-from-nager-date.ts US 2027
+//   npm run build && node examples/holidays-from-nager-date.ts 2027
 //
 // The first run calls the public API; later runs read the copies saved in the temporary folder.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -24,10 +24,14 @@ const fileCache: HolidayCache = {
   set: (key, entry) => writeFile(join(folder, `${key}.json`), JSON.stringify(entry)),
 };
 
-const country = process.argv[2] ?? 'US';
-const year = Number(process.argv[3] ?? new Date().getFullYear() + 1);
+const year = Number(process.argv[2] ?? new Date().getFullYear() + 1);
 
-const holidays = await loadHolidays({ country, years: [year - 1, year, year + 1], cache: fileCache });
+const holidays = await loadHolidays({
+  country: 'US',
+  years: [year - 1, year, year + 1],
+  weekendShift: { saturday: -1, sunday: 1 }, // the day off is Friday or Monday
+  cache: fileCache,
+});
 const calendar = createCalendar({ holidays });
 
 const rule = { type: 'businessDayOfMonth', n: 5 } as const;

@@ -213,12 +213,17 @@ const calendar = createCalendar({
 });
 ```
 
-Or fetch them from the free [Nager.Date](https://date.nager.at) API, which covers 100+ countries — copy [`examples/nager-date.ts`](https://github.com/contalert/duedates/blob/main/examples/nager-date.ts) into your project. It caches each year, keeps working from the cache when the API is down, and throws if a deadline reaches a year you didn't load:
+Or fetch them from the free [Nager.Date](https://nagerholidays.com) API, which covers 100+ countries — copy [`examples/nager-date.ts`](https://github.com/contalert/duedates/blob/main/examples/nager-date.ts) into your project. It caches each year, keeps working from the cache when the API is down, and throws if a deadline reaches a year you didn't load:
 
 ```ts
 import { loadHolidays } from './nager-date.ts';
 
-const holidays = await loadHolidays({ country: 'US', years: [2026, 2027, 2028], cache: new Map() });
+const holidays = await loadHolidays({
+  country: 'US',
+  years: [2026, 2027, 2028],
+  weekendShift: { saturday: -1, sunday: 1 }, // the day off when a holiday falls on a weekend
+  cache: new Map(),
+});
 const calendar = createCalendar({ holidays });
 ```
 
@@ -227,6 +232,10 @@ A `Map` lasts as long as the process; [`holidays-from-nager-date.ts`](https://gi
 ## Examples
 
 Runnable examples live in [`examples/`](https://github.com/contalert/duedates/tree/main/examples): monthly invoices with reminders, biweekly payroll, a quarterly `.ics` calendar, a support SLA with a lunch break, and holidays from Nager.Date.
+
+## Coming from moment-business-days?
+
+The [migration guide](https://contalert.github.io/duedates/documents/Migrating_from_moment-business-days.html) maps each method and shows where the results differ.
 
 ## Releases
 
